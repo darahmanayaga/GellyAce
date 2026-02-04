@@ -44,6 +44,52 @@ body{
   100% { transform: translateY(-120vh) rotate(360deg); opacity:0; }
 }
 
+/* utility */
+.hidden{ display:none !important; }
+
+/* landing page */
+.landing{
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index: 20;
+  padding: 18px;
+}
+.landingCard{
+  width: min(520px, 92vw);
+  background: #fffaf0;
+  border: 1px solid var(--stroke);
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 30px 120px rgba(0,0,0,.20);
+  text-align:center;
+}
+.landingTitle{
+  font-weight: 900;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.landingSub{
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+.landingActions{
+  display:flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content:center;
+}
+.landingTiny{
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* app wrapper */
+.app{ position: relative; z-index: 1; }
+
 /* header (narrow) */
 .topbar{
   width: min(620px, 92vw);
@@ -106,7 +152,7 @@ body{
 .s3{ bottom:16px; left:16px; transform: rotate(6deg); }
 .s4{ bottom:16px; right:16px; transform: rotate(-8deg); }
 
-/* keep the envelope badge clean (no box) */
+/* keep the envelope badge clean */
 .badge{
   font-size: 34px;
   line-height: 1;
@@ -114,20 +160,22 @@ body{
 
 .headlineRow{
   display:flex;
-  gap:14px;
+  gap:100px;
   align-items:flex-start;
   padding: 6px 6px 12px;
 }
+
 .headlineText h1{
-  margin:0 0 6px;
+  margin:0 0 8px;
   font-size: clamp(26px, 4vw, 42px);
   letter-spacing:-0.02em;
 }
 .headlineText p{
   margin:0;
   color: var(--muted);
-  font-size: clamp(14px, 2vw, 17px);
-  line-height:1.5;
+  font-size: 14px;
+  line-height:1.6;
+  white-space: pre-line;
 }
 
 /* photobooth strip */
@@ -163,7 +211,7 @@ body{
   border: 1px solid rgba(42,29,20,.10);
 }
 
-/* smaller “photobooth-like” frames */
+/* smaller frames */
 .frame{
   max-width: 280px;
   margin: 0 auto 12px;
@@ -173,7 +221,7 @@ body{
   width:100%;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  border-radius:12px;
+  border-radius:8px;
   display:block;
   background:#efe6d5;
 }
@@ -186,6 +234,7 @@ figcaption{
   text-transform: uppercase;
 }
 
+/* footer of strip */
 .stripFooter{
   margin-top: 10px;
   color: var(--muted);
@@ -210,8 +259,6 @@ figcaption{
 .btn.ghost{ background:#fffaf0; }
 
 .proposal{ margin-top: 18px; }
-.hidden{ display:none; }
-
 .bigActions{
   display:flex;
   gap:12px;
@@ -244,9 +291,8 @@ figcaption{
   z-index: 9999;
   padding: 18px;
 }
-.modal.show{
-  display: flex;
-}
+.modal.show{ display:flex; }
+
 .modalCard{
   background: #fffaf0;
   padding: 20px;
@@ -262,10 +308,7 @@ figcaption{
   gap:12px;
   margin-bottom: 10px;
 }
-.modalTitle{
-  margin:0;
-  font-size: 18px;
-}
+.modalTitle{ margin:0; font-size: 18px; }
 .modalClose{
   border: 1px solid var(--stroke);
   background: #fff;
@@ -279,9 +322,6 @@ figcaption{
   flex-direction:column;
   gap:6px;
   font-size: 14px;
-}
-.detailRow b{
-  color: var(--ink);
 }
 .note{
   margin: 10px 0 0;
@@ -307,7 +347,6 @@ figcaption{
   position:fixed;
   top:-10vh;
   animation: fall linear forwards;
-  font-size: 18px;
 }
 @keyframes fall{
   to{ transform: translateY(120vh) rotate(360deg); }
@@ -315,4 +354,5 @@ figcaption{
 
 @media (max-width: 560px){
   .actions .btn{ width:100%; }
+  .landingActions .btn{ width:100%; }
 }

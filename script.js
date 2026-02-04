@@ -1,6 +1,15 @@
 // script.js
 
-// ===== timestamp =====
+// elements
+const landing = document.getElementById("landing");
+const app = document.getElementById("app");
+const startWithMusic = document.getElementById("startWithMusic");
+const startNoMusic = document.getElementById("startNoMusic");
+
+const bgm = document.getElementById("bgm");
+const musicBtn = document.getElementById("musicBtn");
+
+// ===== stamp =====
 (function setStamp(){
   const now = new Date();
   const stamp = now.toLocaleDateString() + " • " +
@@ -9,14 +18,43 @@
   if (el) el.textContent = stamp;
 })();
 
-// ===== music =====
-const bgm = document.getElementById("bgm");
-const musicBtn = document.getElementById("musicBtn");
+// ===== landing logic =====
+function enterApp(){
+  landing.classList.add("hidden");
+  app.classList.remove("hidden");
+  // scroll to top just in case
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
 
-musicBtn?.addEventListener("click", async () => {
+// start WITH music
+startWithMusic?.addEventListener("click", async () => {
+  enterApp();
   try {
     await bgm.play();
     musicBtn.textContent = "♫ Music ON";
+  } catch {
+    musicBtn.textContent = "♫ Could not play (tap again)";
+  }
+});
+
+// start WITHOUT music
+startNoMusic?.addEventListener("click", () => {
+  enterApp();
+  // keep it paused
+  bgm.pause();
+  musicBtn.textContent = "♫ Tap to play music";
+});
+
+// ===== manual music toggle =====
+musicBtn?.addEventListener("click", async () => {
+  try {
+    if (bgm.paused) {
+      await bgm.play();
+      musicBtn.textContent = "♫ Music ON";
+    } else {
+      bgm.pause();
+      musicBtn.textContent = "♫ Music OFF";
+    }
   } catch {
     musicBtn.textContent = "♫ Could not play (tap again)";
   }
@@ -35,7 +73,7 @@ const softBtn = document.getElementById("softBtn");
 softBtn?.addEventListener("click", () => {
   const lines = [
     "Okay… deep breath 😮‍💨",
-    "I’m nervous but happy 🥹",
+    "I’m nervous huhu 🥹",
     "Promise you’ll say yes? 🙈"
   ];
   softBtn.textContent = lines[Math.floor(Math.random() * lines.length)];

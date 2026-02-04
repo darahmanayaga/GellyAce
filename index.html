@@ -4,7 +4,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Photobooth Valentine</title>
+  <title>Valentine's day</title>
+
+  <!-- Heart emoji tab icon (SVG data URI) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%96%3C/text%3E%3C/svg%3E">
+
   <link rel="stylesheet" href="style.css" />
 </head>
 
@@ -24,133 +28,187 @@
     <source src="DANIEL - 은방울 (Lily of the Valley).mp3" type="audio/mpeg" />
   </audio>
 
-  <!-- header (narrow) -->
-  <header class="topbar">
-    <div class="sign">
-      <span class="signTitle">PHOTOBOOK OF OUR LOVE</span>
-      <span class="signSub">diem + rjsg</span>
+  <!-- LANDING PAGE -->
+  <section id="landing" class="landing" aria-label="Landing screen">
+    <div class="landingCard">
+      <div class="landingTitle">Before we start…</div>
+      <div class="landingSub">Do you want this with music?</div>
+
+      <div class="landingActions">
+        <button id="startWithMusic" class="btn primary" type="button">YES</button>
+        <button id="startNoMusic" class="btn ghost" type="button">No not in the mood -_-</button>
+      </div>
+
+      <div class="landingTiny">
+        (You can still toggle music later.)
+      </div>
     </div>
+  </section>
 
-    <button id="musicBtn" class="pill" type="button">♫ Tap to play music</button>
-    <div class="hint">Browsers need a tap/click before music can play.</div>
-  </header>
+  <!-- MAIN APP (hidden until landing choice) -->
+  <div id="app" class="app hidden">
 
-  <main class="stage">
-    <section class="board">
-
-      <!-- emoji stickers (no squares) -->
-      <div class="stickers" aria-hidden="true">
-        <div class="sticker s1">💖</div>
-        <div class="sticker s2">✨</div>
-        <div class="sticker s3">⚜️</div>
-        <div class="sticker s4">📸</div>
+    <!-- header (narrow) -->
+    <header class="topbar">
+      <div class="sign">
+        <span class="signTitle">PHOTOBOOK OF OUR LOVE</span>
+        <span class="signSub">diem + rjsg</span>
       </div>
 
-      <div class="headlineRow">
-        <div class="badge">💌</div>
-        <div class="headlineText">
-          <h1>Happy Valentine's Day!</h1>
-          <p>Hello my Gelly Ace! :D I wish i were there with you to celebrate today. I know distance is just distance, but 1500km still feels like a lot when all I want is to be with you. Still im glad we get to celebrate in our own way.
-I still remember the first time we kissed again. I keep replaying it in my head. It gave me this huge sense of relief, like finally you were back in my arms again. Back to kissing me again. I hope it felt just as romantic for you as it did for me. In that moment, everything felt right and familiar. Like we were slowly finding our way back to eachother.
-When you said I don’t make you feel anything but calm I remembered feeling like I made it hahahhaa I really hope you felt safe and calm when you were with me that time. That meant more to me than you probably realize
-I know I have a lot of lapses. Too many mistakes (specially from the past) that I still need to make amends for. I know trust doesn’t magically come back and im not expecting things to be perfect or easy naman. I just want you to know that I see where I went wrong now and im genuinely trying to be better not just for you but for us as well.
-There’s no pressure and no rushing. I’m just grateful that I get to be here with you again, even in this way. I miss you so much, and I can’t wait for the day when distance won’t be part of the equation anymore.
-</div>
-      </div>
+      <button id="musicBtn" class="pill" type="button">♫ Tap to play music</button>
+      <div class="hint">Browsers need a tap/click before music can play.</div>
+    </header>
 
-      <!-- photobooth strip -->
-      <section class="photoboothWrap" aria-label="Photobooth strip">
-        <div class="stripHeader">
-          <span class="stripBrand">♥ VALENTINE'S DAY 2026 ♥</span>
-          <span id="stamp" class="stripStamp"></span>
+    <main class="stage">
+      <section class="board">
+
+        <!-- emoji stickers (no squares) -->
+        <div class="stickers" aria-hidden="true">
+          <div class="sticker s1">💖</div>
+          <div class="sticker s2">✨</div>
+          <div class="sticker s4">📸</div>
         </div>
 
-        <div class="photoStrip">
-          <figure class="frame">
-            <img src="us1.jpg" alt="Photo 1" />
-            <figcaption>
-                <strong>December 27, 2025</strong><br>
-                    We fought after this date because of some petty reason. I’m sorry I made it a big deal, but I was just heartbroken. I promise to be more secure when it comes to us hehe
-            </figcaption>
-          </figure>
+        <div class="headlineRow">
+          <div class="badge">💌</div>
+          <div class="headlineText">
+            <h1>Happy Valentine's Day!</h1>
+            <p>
+              Hello my Gelly Ace! :D I wish i were there with you to celebrate today. I know distance is just distance,
+              but 1500km still feels like a lot when all I want is to be with you. Still im glad we get to celebrate in
+              our own way. I still remember the first time we kissed again. I keep replaying it in my head. It gave me
+              this huge sense of relief, like finally you were back in my arms again. Back to kissing me again. I hope it
+              felt just as romantic for you as it did for me. In that moment, everything felt right and familiar. Like we
+              were slowly finding our way back to eachother. When you said I don’t make you feel anything but calm I
+              remembered feeling like I made it hahahhaa I really hope you felt safe and calm when you were with me that
+              time. That meant more to me than you probably realize. I know I have a lot of lapses. Too many mistakes
+              (specially from the past) that I still need to make amends for. I know trust doesn’t magically come back and
+              im not expecting things to be perfect or easy naman. I just want you to know that I see where I went wrong
+              now and im genuinely trying to be better not just for you but for us as well. There’s no pressure and no
+              rushing. I’m just grateful that I get to be here with you again, even in this way. I miss you so much, and I
+              can’t wait for the day when distance won’t be part of the equation anymore.
+            </p>
+          </div>
+        </div>
 
-          <figure class="frame">
-            <img src="us2.jpg" alt="Photo 2" />
-            <figcaption>
-                <strong>December 27, 2025</strong><br>
-                    Still the same date and the same fight. I wanted to give up on us because I was so hurt at that time. Looking back, im glad i didnt. I really like your smile here. I hope it's genuine, my love.
-            </figcaption>
-          </figure>
+        <!-- photobooth strip -->
+        <section class="photoboothWrap" aria-label="Photobooth strip">
+          <div class="stripHeader">
+            <span class="stripBrand">♥ VALENTINE'S DAY 2026 ♥</span>
+            <span id="stamp" class="stripStamp"></span>
+          </div>
 
-          <figure class="frame">
-            <img src="us3.jpg" alt="Photo 3" />
-            <figcaption>
+          <div class="photoStrip">
+            <figure class="frame">
+              <img src="us1.jpg" alt="Photo 1" />
+              <figcaption>
+                <strong>December 27, 2025</strong><br>
+                We fought after this date because of some petty reason. I’m sorry I made it a big deal, but I was just
+                heartbroken. I promise to be more secure when it comes to us hehe
+              </figcaption>
+            </figure>
+
+            <figure class="frame">
+              <img src="us2.jpg" alt="Photo 2" />
+              <figcaption>
+                <strong>December 27, 2025</strong><br>
+                Still the same date and the same fight. I wanted to give up on us because I was so hurt at that time.
+                Looking back, im glad i didnt. I really like your smile here. I hope it's genuine, my love.
+              </figcaption>
+            </figure>
+
+            <figure class="frame">
+              <img src="us3.jpg" alt="Photo 3" />
+              <figcaption>
                 <strong>December 21, 2025</strong><br>
-                    We checked into our Airbnb that day, then went to a flea market. I hope you were surprised by the bouquet hehehe. We also took pictures in the photobooth and you bought me perfumes and ceramic plate as your christmas gift hehehe thank you po. ALSO, this was the day of our first kiss. This day is very dear to my heart. Did I make you happy that day, my angel?
-            </figcaption>
-          </figure>
+                We checked into our Airbnb that day, then went to a flea market. I hope you were surprised by the bouquet
+                hehehe. We also took pictures in the photobooth and you bought me perfumes and ceramic plate as your
+                christmas gift hehehe thank you po. ALSO, this was the day of our first kiss. This day is very dear to my
+                heart. Did I make you happy that day, my angel?
+              </figcaption>
+            </figure>
 
-          <figure class="frame">
-            <img src="us4.jpg" alt="Photo 4" />
-            <figcaption>
+
+            <figure class="frame">
+              <img src="us4.jpg" alt="Photo 4" />
+              <figcaption>
                 <strong>December 29, 2025</strong><br>
-                    This day, we decided to go to Victoria Plaza Mall since it was going to close after many years of operation. I dont know if you know this but that mall is very important to me. Victoria Plaza has always been my go-to mall, and it was the same for my family. I grew up there. I remember Papa used to buy me a 20-peso ice cream (cornetto) and I was already so happy. Those simple moments meant everything to me. That place holds so many memories, so many versions of me growing up. Im really glad I got to spend the last days of Victoria Plaza with you. Sharing something that means so much to me with someone I love made it even more special.
+                This day, we decided to go to Victoria Plaza Mall since it was going to close after many years of
+                operation. I dont know if you know this but that mall is very important to me. Victoria Plaza has always
+                been my go-to mall, and it was the same for my family. I grew up there. I remember Papa used to buy me a
+                20-peso ice cream (cornetto) and I was already so happy. Those simple moments meant everything to me.
+                Those simple moments meant everything to me. That place holds so many memories, so many versions of me
+                growing up. Im really glad I got to spend the last days of Victoria Plaza with you. Sharing something that
+                means so much to me with someone I love made it even more special.
+              </figcaption>
+            </figure>
+
+            <figure class="frame">
+            <img src="us5.jpg" alt="Photo 5" />
+            <figcaption>
+                <strong>December 19, 2025</strong><br>
+                Our first flea market together. Thank you for bringing me here, my love. I really enjoyed this day hehe
             </figcaption>
-          </figure>
+            
+            </figure>
+          </div>
+
+
+
+
+          <div class="stripFooter">diem • rjsg</div>
+        </section>
+
+        <!-- actions -->
+        <div class="actions">
+          <button id="revealBtn" class="btn primary" type="button">Open the last strip ✨</button>
+          <button id="softBtn" class="btn ghost" type="button">I’m nervous 🙈</button>
         </div>
 
-        <div class="stripFooter">diem • rjsg</div>
+        <!-- proposal -->
+        <section id="proposal" class="proposal hidden" aria-live="polite">
+          <h2>Will you be my Valentine?</h2>
+
+          <div class="bigActions">
+            <button id="yesBtn" class="btn yes" type="button">YES :D</button>
+            <button id="noBtn" class="btn no" type="button">No ew i hate you</button>
+          </div>
+
+          <p id="response" class="response"></p>
+        </section>
+
+        <footer class="footer">made with love ❤️ -- diem</footer>
       </section>
+    </main>
 
-      <!-- actions -->
-      <div class="actions">
-        <button id="revealBtn" class="btn primary" type="button">Open the last strip ✨</button>
-        <button id="softBtn" class="btn ghost" type="button">I’m nervous 🙈</button>
-      </div>
-
-      <!-- proposal -->
-      <section id="proposal" class="proposal hidden" aria-live="polite">
-        <h2>Will you be my Valentine?</h2>
-
-        <div class="bigActions">
-          <button id="yesBtn" class="btn yes" type="button">YES 💖</button>
-          <button id="noBtn" class="btn no" type="button">No 😅</button>
+    <!-- plan modal -->
+    <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-label="Valentine plan details">
+      <div class="modalCard">
+        <div class="modalTop">
+          <h3 class="modalTitle">Our Valentine Plan 💌</h3>
+          <button id="closePlan" class="modalClose" type="button" aria-label="Close">✕</button>
         </div>
 
-        <p id="response" class="response"></p>
-      </section>
+        <div class="planDetails">
+          <div class="detailRow"><b>Date:</b> Feb 14, 2026</div>
+          <div class="detailRow"><b>Time:</b> 7:00 PM</div>
+          <div class="detailRow"><b>Where:</b> Discord "friends" movie voice channel</div>
+          <div class="detailRow"><b>Dress:</b> Cute & comfy</div>
+          <div class="detailRow"><b>Foods:</b> We will just have food delivered to our respective places. My treat po hehe then we'll eat while watching movies together</div>
 
-      <footer class="footer">Made with love ❤️</footer>
-    </section>
-  </main>
+          <p class="note">
+            I have a movie in mind but you can choose as well, my love.
+          </p>
+        </div>
 
-  <!-- plan modal (non-editable: you edit the text here) -->
-  <div id="planModal" class="modal" role="dialog" aria-modal="true" aria-label="Valentine plan details">
-    <div class="modalCard">
-      <div class="modalTop">
-        <h3 class="modalTitle">Our Valentine Plan 💌</h3>
-        <button id="closePlan" class="modalClose" type="button" aria-label="Close">✕</button>
-      </div>
-
-      <div class="planDetails">
-        <div class="detailRow"><b>Date:</b> Feb 14, 2026</div>
-        <div class="detailRow"><b>Time:</b> 7:00 PM</div>
-        <div class="detailRow"><b>Where:</b> Discord "friends" movie voice channel</div>
-        <div class="detailRow"><b>Dress:</b> Cute & comfy</div>
-        <div class="detailRow"><b>Foods:</b> We will just have food delivered to our respective places. My treat po hehe then we'll eat while watching movies together</div>
-
-        <p class="note">
-          I have a movie in mind but you can choose as well, my love.
-        </p>
-      </div>
-
-      <div class="modalActions">
-        <button id="donePlan" class="btn primary" type="button">Okay 💖</button>
+        <div class="modalActions">
+          <button id="donePlan" class="btn primary" type="button">Okay 💖</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div id="confetti" class="confetti" aria-hidden="true"></div>
+    <div id="confetti" class="confetti" aria-hidden="true"></div>
+  </div>
 
   <script src="script.js"></script>
 </body>
