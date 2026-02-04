@@ -1,0 +1,318 @@
+/* style.css */
+:root{
+  --paper: #f5ead7;
+  --paper2:#efe1c6;
+  --ink:   #2a1d14;
+  --muted: #5a4637;
+  --stroke:#c9b8a0;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+
+  /* paper texture (no gradients) */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='.08'/%3E%3Cpath d='M0 40 H220 M0 120 H220 M0 200 H220' stroke='%239b7b5a' stroke-opacity='.12'/%3E%3Cpath d='M35 0 V220 M115 0 V220 M195 0 V220' stroke='%239b7b5a' stroke-opacity='.06'/%3E%3C/svg%3E");
+  background-size: 220px 220px;
+  overflow-x:hidden;
+}
+
+/* floating lilies */
+.float-lilies{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.18;
+}
+.float-lilies span{
+  position:absolute;
+  left: calc(var(--x) * 1vw);
+  bottom: -10vh;
+  font-size: calc(var(--s) * 1px);
+  animation: floatLily calc(var(--d) * 1s) linear infinite;
+}
+@keyframes floatLily{
+  0%   { transform: translateY(0) rotate(0deg); opacity:0; }
+  10%  { opacity:.55; }
+  100% { transform: translateY(-120vh) rotate(360deg); opacity:0; }
+}
+
+/* header (narrow) */
+.topbar{
+  width: min(620px, 92vw);
+  margin: 16px auto 0;
+  text-align:center;
+  position: relative;
+  z-index: 2;
+}
+.signTitle{
+  display:block;
+  font-weight:900;
+  letter-spacing:.25em;
+  text-transform: uppercase;
+}
+.signSub{
+  display:block;
+  font-size:12px;
+  letter-spacing:.15em;
+  color: var(--muted);
+}
+.pill{
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius:999px;
+  border:1px solid var(--stroke);
+  background:#fffaf0;
+  color: var(--ink);
+  cursor:pointer;
+}
+.hint{
+  margin-top: 6px;
+  font-size:12px;
+  color: var(--muted);
+}
+
+/* stage */
+.stage{
+  padding: 34px 0 56px;
+  position:relative;
+  z-index:1;
+}
+.board{
+  width:min(980px, 92vw);
+  margin:auto;
+  padding: 24px;
+  background: var(--paper2);
+  border-radius: 24px;
+  border: 1px solid rgba(42,29,20,.14);
+  position:relative;
+}
+
+/* stickers (NO squares) */
+.stickers{ position:absolute; inset:0; pointer-events:none; }
+.sticker{
+  position:absolute;
+  font-size:26px;
+}
+.s1{ top:16px; left:16px; transform: rotate(-10deg); }
+.s2{ top:16px; right:16px; transform: rotate(10deg); }
+.s3{ bottom:16px; left:16px; transform: rotate(6deg); }
+.s4{ bottom:16px; right:16px; transform: rotate(-8deg); }
+
+/* keep the envelope badge clean (no box) */
+.badge{
+  font-size: 34px;
+  line-height: 1;
+}
+
+.headlineRow{
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding: 6px 6px 12px;
+}
+.headlineText h1{
+  margin:0 0 6px;
+  font-size: clamp(26px, 4vw, 42px);
+  letter-spacing:-0.02em;
+}
+.headlineText p{
+  margin:0;
+  color: var(--muted);
+  font-size: clamp(14px, 2vw, 17px);
+  line-height:1.5;
+}
+
+/* photobooth strip */
+.photoboothWrap{
+  background:#fffaf0;
+  border: 1px solid rgba(42,29,20,.14);
+  padding:16px;
+  border-radius:20px;
+  margin:20px 0;
+}
+.stripHeader{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+.stripBrand{
+  font-weight: 800;
+  color: var(--ink);
+}
+.stripStamp{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+}
+
+.photoStrip{
+  background:white;
+  padding:16px;
+  border-radius:16px;
+  border: 1px solid rgba(42,29,20,.10);
+}
+
+/* smaller “photobooth-like” frames */
+.frame{
+  max-width: 280px;
+  margin: 0 auto 12px;
+}
+.frame:last-child{ margin-bottom: 0; }
+.frame img{
+  width:100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius:12px;
+  display:block;
+  background:#efe6d5;
+}
+figcaption{
+  font-size:11px;
+  letter-spacing:.1em;
+  text-align:center;
+  color: var(--muted);
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.stripFooter{
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* buttons */
+.actions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.btn{
+  padding:12px 14px;
+  border-radius:14px;
+  border:1px solid var(--stroke);
+  background:#fffaf0;
+  color: var(--ink);
+  cursor:pointer;
+}
+.btn.primary{ background:#e6caa6; }
+.btn.ghost{ background:#fffaf0; }
+
+.proposal{ margin-top: 18px; }
+.hidden{ display:none; }
+
+.bigActions{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top: 10px;
+}
+.btn.yes{ background:#e6caa6; }
+.btn.no{ background:#fff; }
+
+.response{
+  margin-top: 10px;
+  color: var(--muted);
+  min-height: 20px;
+}
+
+.footer{
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* ===== MODAL FIX ===== */
+.modal{
+  position: fixed;
+  inset: 0;
+  display: none; /* hidden by default */
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,.35);
+  z-index: 9999;
+  padding: 18px;
+}
+.modal.show{
+  display: flex;
+}
+.modalCard{
+  background: #fffaf0;
+  padding: 20px;
+  border-radius: 20px;
+  width: min(520px, 92vw);
+  border: 1px solid var(--stroke);
+  box-shadow: 0 30px 120px rgba(0,0,0,.25);
+}
+.modalTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom: 10px;
+}
+.modalTitle{
+  margin:0;
+  font-size: 18px;
+}
+.modalClose{
+  border: 1px solid var(--stroke);
+  background: #fff;
+  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  cursor:pointer;
+}
+.planDetails{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  font-size: 14px;
+}
+.detailRow b{
+  color: var(--ink);
+}
+.note{
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.modalActions{
+  margin-top: 14px;
+  display:flex;
+  justify-content:flex-end;
+}
+
+/* confetti */
+.confetti{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index: 9998;
+  display:none;
+}
+.confetti.show{ display:block; }
+.confetti span{
+  position:fixed;
+  top:-10vh;
+  animation: fall linear forwards;
+  font-size: 18px;
+}
+@keyframes fall{
+  to{ transform: translateY(120vh) rotate(360deg); }
+}
+
+@media (max-width: 560px){
+  .actions .btn{ width:100%; }
+}
